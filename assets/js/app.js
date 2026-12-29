@@ -17,6 +17,39 @@ $(function () {
 
   $statement.on("input", updateCharCounter);
 
+  // Update sidebar checklist completion dots
+  function updateSidebarProgress() {
+    const personalDone =
+      $.trim($("#full_name").val()) !== "" &&
+      $.trim($("#dob").val()) !== "" &&
+      $.trim($("#email").val()) !== "" &&
+      $.trim($("#phone").val()) !== "" &&
+      $('input[name="gender"]:checked').length > 0 &&
+      $.trim($("#nationality").val()) !== "";
+
+    const addressDone =
+      $.trim($("#street_address").val()) !== "" &&
+      $.trim($("#city").val()) !== "" &&
+      $.trim($("#state").val()) !== "" &&
+      $.trim($("#postal_code").val()) !== "" &&
+      $.trim($("#country").val()) !== "";
+
+    const academicDone =
+      $.trim($("#program").val()) !== "" &&
+      $.trim($("#intake").val()) !== "" &&
+      $.trim($("#qualification").val()) !== "" &&
+      $.trim($("#gpa").val()) !== "" &&
+      $('input[name="interests[]"]:checked').length > 0 &&
+      $.trim($statement.val()).length >= 30;
+
+    const declarationDone = $("#declaration").is(":checked");
+
+    $('.step-item[data-step="personal"]').toggleClass("is-complete", personalDone);
+    $('.step-item[data-step="address"]').toggleClass("is-complete", addressDone);
+    $('.step-item[data-step="academic"]').toggleClass("is-complete", academicDone);
+    $('.step-item[data-step="declaration"]').toggleClass("is-complete", declarationDone);
+  }
+
   // Helper to show/clear field error
   function setFieldError(name, message) {
     const $error = $('.error-msg[data-for="' + name + '"]');
@@ -136,6 +169,7 @@ $(function () {
 
   // Live validation cleanup on input change
   $form.on("input change", "input, select, textarea", function () {
+    updateSidebarProgress();
     const name = $(this).attr("name");
     if (name === "interests[]") {
       if ($('input[name="interests[]"]:checked').length > 0) {
@@ -188,13 +222,14 @@ $(function () {
     );
     $("#declaration").prop("checked", true);
     updateCharCounter();
+    updateSidebarProgress();
   });
 
   // Render formatted registration confirmation
   function renderConfirmation(data) {
     $("#res-ref-id").text(data.reference_id);
     $("#res-submitted-at").text(data.submitted_at);
-    $("#res-applicant-heading").text("Application Summary — " + data.full_name);
+    $("#res-applicant-heading").text(data.full_name);
 
     $("#res-full-name").text(data.full_name);
     $("#res-dob").text(data.dob_formatted || data.dob);
@@ -291,6 +326,7 @@ $(function () {
     setTimeout(function () {
       clearAllErrors();
       updateCharCounter();
+      updateSidebarProgress();
     }, 0);
   });
 
@@ -304,6 +340,7 @@ $(function () {
     $form[0].reset();
     clearAllErrors();
     updateCharCounter();
+    updateSidebarProgress();
     $resultSection.prop("hidden", true);
     $formSection.prop("hidden", false);
     $("html, body").animate({ scrollTop: 0 }, 250);

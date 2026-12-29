@@ -3,349 +3,405 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P A College Of Engineering — Online Application &amp; Registration</title>
+  <title>P.A. College Of Engineering — Admissions &amp; Registration</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <img src="assets/images/pace-logo.png" alt="P A College Of Engineering Logo" class="brand-logo" width="54" height="54" />
-        <div>
-          <p class="brand-name">P A College Of Engineering</p>
-          <p class="brand-sub">Office of Admissions &amp; Academic Registration</p>
+  <div class="page-shell">
+    <!-- Left Institutional Sidebar -->
+    <aside class="sidebar no-print">
+      <div class="sidebar-top">
+        <div class="college-lockup">
+          <img src="assets/images/pace-logo.png" alt="P.A. College Of Engineering Logo" class="college-logo" width="60" height="60" />
+          <div class="college-title">
+            <span class="college-tag">Admissions Office</span>
+            <h1>P.A. College Of Engineering</h1>
+            <p class="college-loc">Nadupadav, Mangaluru</p>
+          </div>
         </div>
-      </div>
-      <div class="header-meta">
-        <span class="term-pill">2026–2027 Academic Intake</span>
-      </div>
-    </div>
-  </header>
 
-  <main class="container main-layout">
-    <!-- Application Form View -->
-    <section id="form-section" class="card form-card" aria-labelledby="form-heading">
-      <div class="card-header">
-        <div>
-          <h1 id="form-heading">Online Application &amp; Registration Form</h1>
-          <p class="lead">
-            Complete all required fields below to register for your chosen program.
-            Upon submission, a formatted registration confirmation will be generated.
-          </p>
+        <div class="intake-box">
+          <span class="mono-label">Academic Session</span>
+          <strong>2026–2027 Intake</strong>
         </div>
-        <button type="button" id="fill-sample-btn" class="btn btn-ghost btn-sm">
-          Fill Sample Data
+
+        <nav class="step-nav" aria-label="Form sections">
+          <p class="mono-label">Application Checklist</p>
+          <ol class="step-list">
+            <li class="step-item" data-step="personal">
+              <a href="#sec-personal">
+                <span class="step-num">01</span>
+                <span class="step-name">Personal Details</span>
+                <span class="step-dot" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li class="step-item" data-step="address">
+              <a href="#sec-address">
+                <span class="step-num">02</span>
+                <span class="step-name">Residential Address</span>
+                <span class="step-dot" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li class="step-item" data-step="academic">
+              <a href="#sec-academic">
+                <span class="step-num">03</span>
+                <span class="step-name">Program &amp; Academics</span>
+                <span class="step-dot" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li class="step-item" data-step="declaration">
+              <a href="#sec-declaration">
+                <span class="step-num">04</span>
+                <span class="step-name">Declaration</span>
+                <span class="step-dot" aria-hidden="true"></span>
+              </a>
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button type="button" id="fill-sample-btn" class="btn btn-outline-light btn-full">
+          Auto-Fill Sample Applicant
         </button>
-      </div>
-
-      <div id="form-alert" class="alert alert-error" role="alert" hidden></div>
-
-      <form id="registration-form" action="submit.php" method="POST" novalidate>
-        <!-- Section 1: Personal Details -->
-        <fieldset class="form-section">
-          <legend>1. Personal Information</legend>
-          <div class="grid-2">
-            <div class="field">
-              <label for="full_name">Full Name <span class="req">*</span></label>
-              <input type="text" id="full_name" name="full_name" placeholder="e.g., Maya Lin" required autocomplete="name" />
-              <span class="error-msg" data-for="full_name"></span>
-            </div>
-
-            <div class="field">
-              <label for="dob">Date of Birth <span class="req">*</span></label>
-              <input type="date" id="dob" name="dob" required />
-              <span class="error-msg" data-for="dob"></span>
-            </div>
-
-            <div class="field">
-              <label for="email">Email Address <span class="req">*</span></label>
-              <input type="email" id="email" name="email" placeholder="maya.lin@example.com" required autocomplete="email" />
-              <span class="error-msg" data-for="email"></span>
-            </div>
-
-            <div class="field">
-              <label for="phone">Phone Number <span class="req">*</span></label>
-              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 234-5678" required autocomplete="tel" />
-              <span class="error-msg" data-for="phone"></span>
-            </div>
-
-            <div class="field">
-              <label>Gender <span class="req">*</span></label>
-              <div class="radio-group" role="radiogroup" aria-label="Gender">
-                <label class="radio-pill">
-                  <input type="radio" name="gender" value="Female" required />
-                  <span>Female</span>
-                </label>
-                <label class="radio-pill">
-                  <input type="radio" name="gender" value="Male" />
-                  <span>Male</span>
-                </label>
-                <label class="radio-pill">
-                  <input type="radio" name="gender" value="Non-binary" />
-                  <span>Non-binary</span>
-                </label>
-                <label class="radio-pill">
-                  <input type="radio" name="gender" value="Prefer not to say" />
-                  <span>Prefer not to say</span>
-                </label>
-              </div>
-              <span class="error-msg" data-for="gender"></span>
-            </div>
-
-            <div class="field">
-              <label for="nationality">Nationality <span class="req">*</span></label>
-              <input type="text" id="nationality" name="nationality" placeholder="e.g., Canadian" required />
-              <span class="error-msg" data-for="nationality"></span>
-            </div>
-          </div>
-        </fieldset>
-
-        <!-- Section 2: Address -->
-        <fieldset class="form-section">
-          <legend>2. Residential Address</legend>
-          <div class="grid-2">
-            <div class="field span-2">
-              <label for="street_address">Street Address <span class="req">*</span></label>
-              <input type="text" id="street_address" name="street_address" placeholder="742 Evergreen Terrace, Apt 4B" required autocomplete="street-address" />
-              <span class="error-msg" data-for="street_address"></span>
-            </div>
-
-            <div class="field">
-              <label for="city">City <span class="req">*</span></label>
-              <input type="text" id="city" name="city" placeholder="Toronto" required autocomplete="address-level2" />
-              <span class="error-msg" data-for="city"></span>
-            </div>
-
-            <div class="field">
-              <label for="state">State / Province <span class="req">*</span></label>
-              <input type="text" id="state" name="state" placeholder="Ontario" required autocomplete="address-level1" />
-              <span class="error-msg" data-for="state"></span>
-            </div>
-
-            <div class="field">
-              <label for="postal_code">Postal / ZIP Code <span class="req">*</span></label>
-              <input type="text" id="postal_code" name="postal_code" placeholder="M5V 2T6" required autocomplete="postal-code" />
-              <span class="error-msg" data-for="postal_code"></span>
-            </div>
-
-            <div class="field">
-              <label for="country">Country <span class="req">*</span></label>
-              <select id="country" name="country" required autocomplete="country-name">
-                <option value="">Select country...</option>
-                <option value="United States">United States</option>
-                <option value="Canada">Canada</option>
-                <option value="United Kingdom">United Kingdom</option>
-                <option value="India">India</option>
-                <option value="Australia">Australia</option>
-                <option value="Germany">Germany</option>
-                <option value="Singapore">Singapore</option>
-                <option value="Other">Other</option>
-              </select>
-              <span class="error-msg" data-for="country"></span>
-            </div>
-          </div>
-        </fieldset>
-
-        <!-- Section 3: Academic & Program Details -->
-        <fieldset class="form-section">
-          <legend>3. Program &amp; Academic Background</legend>
-          <div class="grid-2">
-            <div class="field">
-              <label for="program">Program Applying For <span class="req">*</span></label>
-              <select id="program" name="program" required>
-                <option value="">Choose a program...</option>
-                <option value="B.E. Computer Science &amp; Engineering">B.E. Computer Science &amp; Engineering</option>
-                <option value="B.E. Artificial Intelligence &amp; Machine Learning">B.E. Artificial Intelligence &amp; Machine Learning</option>
-                <option value="B.E. Electronics &amp; Communication Engineering">B.E. Electronics &amp; Communication Engineering</option>
-                <option value="B.E. Mechanical Engineering">B.E. Mechanical Engineering</option>
-                <option value="B.E. Civil Engineering">B.E. Civil Engineering</option>
-                <option value="B.E. Biotechnology">B.E. Biotechnology</option>
-                <option value="M.Tech / MBA">M.Tech / MBA</option>
-              </select>
-              <span class="error-msg" data-for="program"></span>
-            </div>
-
-            <div class="field">
-              <label for="intake">Preferred Intake <span class="req">*</span></label>
-              <select id="intake" name="intake" required>
-                <option value="">Select intake...</option>
-                <option value="Fall 2026 (September)">Fall 2026 (September)</option>
-                <option value="Winter 2027 (January)">Winter 2027 (January)</option>
-                <option value="Spring 2027 (May)">Spring 2027 (May)</option>
-              </select>
-              <span class="error-msg" data-for="intake"></span>
-            </div>
-
-            <div class="field">
-              <label for="qualification">Highest Qualification <span class="req">*</span></label>
-              <select id="qualification" name="qualification" required>
-                <option value="">Select qualification...</option>
-                <option value="High School Diploma">High School Diploma</option>
-                <option value="Associate Degree">Associate Degree</option>
-                <option value="Bachelor's Degree">Bachelor's Degree</option>
-                <option value="Master's Degree">Master's Degree</option>
-              </select>
-              <span class="error-msg" data-for="qualification"></span>
-            </div>
-
-            <div class="field">
-              <label for="gpa">CGPA / Percentage <span class="req">*</span></label>
-              <input type="text" id="gpa" name="gpa" placeholder="e.g., 3.8 / 4.0 or 88%" required />
-              <span class="error-msg" data-for="gpa"></span>
-            </div>
-
-            <div class="field span-2">
-              <label>Areas of Interest (Select at least one) <span class="req">*</span></label>
-              <div class="checkbox-grid">
-                <label class="check-card">
-                  <input type="checkbox" name="interests[]" value="Web &amp; Mobile Development" />
-                  <span>Web &amp; Mobile Development</span>
-                </label>
-                <label class="check-card">
-                  <input type="checkbox" name="interests[]" value="Artificial Intelligence &amp; ML" />
-                  <span>Artificial Intelligence &amp; ML</span>
-                </label>
-                <label class="check-card">
-                  <input type="checkbox" name="interests[]" value="Cloud &amp; DevOps" />
-                  <span>Cloud &amp; DevOps</span>
-                </label>
-                <label class="check-card">
-                  <input type="checkbox" name="interests[]" value="Cybersecurity" />
-                  <span>Cybersecurity</span>
-                </label>
-                <label class="check-card">
-                  <input type="checkbox" name="interests[]" value="Data Engineering" />
-                  <span>Data Engineering</span>
-                </label>
-                <label class="check-card">
-                  <input type="checkbox" name="interests[]" value="UI/UX Design" />
-                  <span>UI/UX Design</span>
-                </label>
-              </div>
-              <span class="error-msg" data-for="interests"></span>
-            </div>
-
-            <div class="field span-2">
-              <div class="label-row">
-                <label for="statement">Statement of Purpose <span class="req">*</span></label>
-                <span id="char-count" class="char-counter">0 / 500</span>
-              </div>
-              <textarea id="statement" name="statement" rows="4" maxlength="500" placeholder="Briefly describe your academic goals and why you are applying to this program (minimum 30 characters)..." required></textarea>
-              <span class="error-msg" data-for="statement"></span>
-            </div>
-          </div>
-        </fieldset>
-
-        <!-- Section 4: Declaration -->
-        <fieldset class="form-section declaration-box">
-          <label class="declaration-label">
-            <input type="checkbox" id="declaration" name="declaration" value="1" required />
-            <span>
-              I certify that the information provided in this application is accurate and complete to the best of my knowledge.
-            </span>
-          </label>
-          <span class="error-msg" data-for="declaration"></span>
-        </fieldset>
-
-        <div class="form-actions">
-          <button type="reset" id="reset-btn" class="btn btn-secondary">Clear Form</button>
-          <button type="submit" id="submit-btn" class="btn btn-primary">
-            <span class="btn-text">Submit Application</span>
-            <span class="btn-spinner" aria-hidden="true" hidden></span>
-          </button>
-        </div>
-      </form>
-    </section>
-
-    <!-- Formatted Registration Confirmation View (Populated on Success) -->
-    <section id="result-section" class="card receipt-card" aria-live="polite" hidden>
-      <div class="receipt-banner">
-        <div class="status-badge">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="2" />
-            <path d="M6 10.2L8.7 13L14 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>Registration Confirmed</span>
-        </div>
-        <div class="receipt-meta">
-          <div>
-            <span class="meta-label">Reference ID</span>
-            <strong id="res-ref-id">—</strong>
-          </div>
-          <div>
-            <span class="meta-label">Submitted On</span>
-            <strong id="res-submitted-at">—</strong>
-          </div>
-        </div>
-      </div>
-
-      <div class="receipt-title-block">
-        <h2 id="res-applicant-heading">Application Summary</h2>
-        <p class="receipt-subtitle">
-          Official registration record generated by P A College Of Engineering Online Admissions.
+        <p class="sidebar-note">
+          Fields marked <span class="req">*</span> are required for provisional registration.
         </p>
       </div>
+    </aside>
 
-      <div class="receipt-grid">
-        <div class="receipt-group">
-          <h3>Personal Information</h3>
-          <dl class="summary-list">
-            <div><dt>Full Name</dt><dd id="res-full-name"></dd></div>
-            <div><dt>Date of Birth</dt><dd id="res-dob"></dd></div>
-            <div><dt>Gender</dt><dd id="res-gender"></dd></div>
-            <div><dt>Nationality</dt><dd id="res-nationality"></dd></div>
-            <div><dt>Email Address</dt><dd id="res-email"></dd></div>
-            <div><dt>Phone Number</dt><dd id="res-phone"></dd></div>
-          </dl>
+    <!-- Right Main Worksheet -->
+    <main class="workspace">
+      <!-- Application Form View -->
+      <section id="form-section" class="sheet" aria-labelledby="form-heading">
+        <header class="sheet-header">
+          <div>
+            <span class="mono-label">Form PACE-REG-26</span>
+            <h2 id="form-heading">Student Application &amp; Registration</h2>
+          </div>
+          <p class="sheet-desc">
+            Enter your personal, residential, and academic details below to generate an official registration slip.
+          </p>
+        </header>
+
+        <div id="form-alert" class="alert alert-error" role="alert" hidden></div>
+
+        <form id="registration-form" action="submit.php" method="POST" novalidate>
+          <!-- Section 1: Personal Details -->
+          <fieldset id="sec-personal" class="form-block">
+            <legend>
+              <span class="legend-num">01</span>
+              Personal Information
+            </legend>
+            <div class="fields-grid">
+              <div class="field">
+                <label for="full_name">Full Name <span class="req">*</span></label>
+                <input type="text" id="full_name" name="full_name" placeholder="e.g., Aarav Shetty" required autocomplete="name" />
+                <span class="error-msg" data-for="full_name"></span>
+              </div>
+
+              <div class="field">
+                <label for="dob">Date of Birth <span class="req">*</span></label>
+                <input type="date" id="dob" name="dob" required />
+                <span class="error-msg" data-for="dob"></span>
+              </div>
+
+              <div class="field">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="name@example.com" required autocomplete="email" />
+                <span class="error-msg" data-for="email"></span>
+              </div>
+
+              <div class="field">
+                <label for="phone">Phone Number <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98450 12345" required autocomplete="tel" />
+                <span class="error-msg" data-for="phone"></span>
+              </div>
+
+              <div class="field">
+                <label>Gender <span class="req">*</span></label>
+                <div class="choice-row" role="radiogroup" aria-label="Gender">
+                  <label class="choice-box">
+                    <input type="radio" name="gender" value="Female" required />
+                    <span>Female</span>
+                  </label>
+                  <label class="choice-box">
+                    <input type="radio" name="gender" value="Male" />
+                    <span>Male</span>
+                  </label>
+                  <label class="choice-box">
+                    <input type="radio" name="gender" value="Non-binary" />
+                    <span>Non-binary</span>
+                  </label>
+                  <label class="choice-box">
+                    <input type="radio" name="gender" value="Prefer not to say" />
+                    <span>Prefer not to say</span>
+                  </label>
+                </div>
+                <span class="error-msg" data-for="gender"></span>
+              </div>
+
+              <div class="field">
+                <label for="nationality">Nationality <span class="req">*</span></label>
+                <input type="text" id="nationality" name="nationality" placeholder="e.g., Indian" required />
+                <span class="error-msg" data-for="nationality"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Section 2: Address -->
+          <fieldset id="sec-address" class="form-block">
+            <legend>
+              <span class="legend-num">02</span>
+              Residential Address
+            </legend>
+            <div class="fields-grid">
+              <div class="field span-2">
+                <label for="street_address">Street Address <span class="req">*</span></label>
+                <input type="text" id="street_address" name="street_address" placeholder="14 MG Road, Hampankatta" required autocomplete="street-address" />
+                <span class="error-msg" data-for="street_address"></span>
+              </div>
+
+              <div class="field">
+                <label for="city">City <span class="req">*</span></label>
+                <input type="text" id="city" name="city" placeholder="Mangaluru" required autocomplete="address-level2" />
+                <span class="error-msg" data-for="city"></span>
+              </div>
+
+              <div class="field">
+                <label for="state">State / Province <span class="req">*</span></label>
+                <input type="text" id="state" name="state" placeholder="Karnataka" required autocomplete="address-level1" />
+                <span class="error-msg" data-for="state"></span>
+              </div>
+
+              <div class="field">
+                <label for="postal_code">Postal / PIN Code <span class="req">*</span></label>
+                <input type="text" id="postal_code" name="postal_code" placeholder="575001" required autocomplete="postal-code" />
+                <span class="error-msg" data-for="postal_code"></span>
+              </div>
+
+              <div class="field">
+                <label for="country">Country <span class="req">*</span></label>
+                <select id="country" name="country" required autocomplete="country-name">
+                  <option value="">Select country...</option>
+                  <option value="India">India</option>
+                  <option value="United Arab Emirates">United Arab Emirates</option>
+                  <option value="Saudi Arabia">Saudi Arabia</option>
+                  <option value="United States">United States</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Singapore">Singapore</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="error-msg" data-for="country"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Section 3: Academic & Program Details -->
+          <fieldset id="sec-academic" class="form-block">
+            <legend>
+              <span class="legend-num">03</span>
+              Program &amp; Academic Background
+            </legend>
+            <div class="fields-grid">
+              <div class="field">
+                <label for="program">Program Applying For <span class="req">*</span></label>
+                <select id="program" name="program" required>
+                  <option value="">Choose a program...</option>
+                  <option value="B.E. Computer Science &amp; Engineering">B.E. Computer Science &amp; Engineering</option>
+                  <option value="B.E. Artificial Intelligence &amp; Machine Learning">B.E. Artificial Intelligence &amp; Machine Learning</option>
+                  <option value="B.E. Electronics &amp; Communication Engineering">B.E. Electronics &amp; Communication Engineering</option>
+                  <option value="B.E. Mechanical Engineering">B.E. Mechanical Engineering</option>
+                  <option value="B.E. Civil Engineering">B.E. Civil Engineering</option>
+                  <option value="B.E. Biotechnology">B.E. Biotechnology</option>
+                  <option value="M.Tech / MBA">M.Tech / MBA</option>
+                </select>
+                <span class="error-msg" data-for="program"></span>
+              </div>
+
+              <div class="field">
+                <label for="intake">Preferred Intake <span class="req">*</span></label>
+                <select id="intake" name="intake" required>
+                  <option value="">Select intake...</option>
+                  <option value="Fall 2026 (September)">Fall 2026 (September)</option>
+                  <option value="Winter 2027 (January)">Winter 2027 (January)</option>
+                  <option value="Spring 2027 (May)">Spring 2027 (May)</option>
+                </select>
+                <span class="error-msg" data-for="intake"></span>
+              </div>
+
+              <div class="field">
+                <label for="qualification">Highest Qualification <span class="req">*</span></label>
+                <select id="qualification" name="qualification" required>
+                  <option value="">Select qualification...</option>
+                  <option value="PUC / 12th Grade">PUC / 12th Grade</option>
+                  <option value="High School Diploma">High School Diploma</option>
+                  <option value="Engineering Diploma">Engineering Diploma</option>
+                  <option value="Bachelor's Degree">Bachelor's Degree</option>
+                </select>
+                <span class="error-msg" data-for="qualification"></span>
+              </div>
+
+              <div class="field">
+                <label for="gpa">CGPA / Percentage <span class="req">*</span></label>
+                <input type="text" id="gpa" name="gpa" placeholder="e.g., 92% or 8.9 CGPA" required />
+                <span class="error-msg" data-for="gpa"></span>
+              </div>
+
+              <div class="field span-2">
+                <label>Technical &amp; Academic Interests <span class="req">*</span></label>
+                <div class="interest-grid">
+                  <label class="interest-item">
+                    <input type="checkbox" name="interests[]" value="Web &amp; Mobile Development" />
+                    <span>Web &amp; Mobile Development</span>
+                  </label>
+                  <label class="interest-item">
+                    <input type="checkbox" name="interests[]" value="Artificial Intelligence &amp; ML" />
+                    <span>Artificial Intelligence &amp; ML</span>
+                  </label>
+                  <label class="interest-item">
+                    <input type="checkbox" name="interests[]" value="Cloud &amp; DevOps" />
+                    <span>Cloud &amp; DevOps</span>
+                  </label>
+                  <label class="interest-item">
+                    <input type="checkbox" name="interests[]" value="Cybersecurity" />
+                    <span>Cybersecurity</span>
+                  </label>
+                  <label class="interest-item">
+                    <input type="checkbox" name="interests[]" value="Robotics &amp; Embedded Systems" />
+                    <span>Robotics &amp; Embedded Systems</span>
+                  </label>
+                  <label class="interest-item">
+                    <input type="checkbox" name="interests[]" value="Structural &amp; CAD Design" />
+                    <span>Structural &amp; CAD Design</span>
+                  </label>
+                </div>
+                <span class="error-msg" data-for="interests"></span>
+              </div>
+
+              <div class="field span-2">
+                <div class="label-row">
+                  <label for="statement">Statement of Purpose <span class="req">*</span></label>
+                  <span id="char-count" class="char-counter">0 / 500</span>
+                </div>
+                <textarea id="statement" name="statement" rows="4" maxlength="500" placeholder="Briefly describe your academic goals and why you are applying to P.A. College Of Engineering (minimum 30 characters)..." required></textarea>
+                <span class="error-msg" data-for="statement"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Section 4: Declaration -->
+          <fieldset id="sec-declaration" class="form-block declaration-block">
+            <legend>
+              <span class="legend-num">04</span>
+              Applicant Declaration
+            </legend>
+            <label class="declaration-label">
+              <input type="checkbox" id="declaration" name="declaration" value="1" required />
+              <span>
+                I certify that the information submitted in this application is accurate and complete to the best of my knowledge.
+              </span>
+            </label>
+            <span class="error-msg" data-for="declaration"></span>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="reset" id="reset-btn" class="btn btn-secondary">Clear Form</button>
+            <button type="submit" id="submit-btn" class="btn btn-primary">
+              <span class="btn-text">Submit Application</span>
+              <span class="btn-spinner" aria-hidden="true" hidden></span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Official Registration Slip View (Populated on Success) -->
+      <section id="result-section" class="sheet slip-sheet" aria-live="polite" hidden>
+        <div class="slip-masthead">
+          <div class="slip-college">
+            <img src="assets/images/pace-logo.png" alt="P.A. College Of Engineering Logo" class="slip-logo" width="52" height="52" />
+            <div>
+              <span class="mono-label">Official Registration Slip</span>
+              <h2>P.A. College Of Engineering</h2>
+              <p class="slip-sub">Nadupadav, Mangaluru • Office of Admissions</p>
+            </div>
+          </div>
+          <div class="slip-stamp">
+            <span>REGISTERED</span>
+          </div>
         </div>
 
-        <div class="receipt-group">
-          <h3>Residential Address</h3>
-          <dl class="summary-list">
-            <div><dt>Street Address</dt><dd id="res-street"></dd></div>
-            <div><dt>City</dt><dd id="res-city"></dd></div>
-            <div><dt>State / Province</dt><dd id="res-state"></dd></div>
-            <div><dt>Postal / ZIP Code</dt><dd id="res-postal"></dd></div>
-            <div><dt>Country</dt><dd id="res-country"></dd></div>
-          </dl>
+        <div class="slip-bar">
+          <div>
+            <span class="mono-label">Reference ID</span>
+            <strong id="res-ref-id" class="mono-val">—</strong>
+          </div>
+          <div>
+            <span class="mono-label">Submitted On</span>
+            <strong id="res-submitted-at" class="mono-val">—</strong>
+          </div>
+          <div>
+            <span class="mono-label">Applicant</span>
+            <strong id="res-applicant-heading">—</strong>
+          </div>
         </div>
 
-        <div class="receipt-group span-2">
-          <h3>Program &amp; Academic Details</h3>
-          <dl class="summary-list two-col">
-            <div><dt>Selected Program</dt><dd id="res-program"></dd></div>
-            <div><dt>Preferred Intake</dt><dd id="res-intake"></dd></div>
-            <div><dt>Highest Qualification</dt><dd id="res-qualification"></dd></div>
-            <div><dt>CGPA / Percentage</dt><dd id="res-gpa"></dd></div>
-          </dl>
-
-          <div class="summary-subblock">
-            <span class="subblock-label">Areas of Interest</span>
-            <div id="res-interests" class="tag-list"></div>
+        <div class="ledger-grid">
+          <div class="ledger-section">
+            <h3>01 / Personal Details</h3>
+            <dl class="ledger-list">
+              <div><dt>Full Name</dt><dd id="res-full-name"></dd></div>
+              <div><dt>Date of Birth</dt><dd id="res-dob"></dd></div>
+              <div><dt>Gender</dt><dd id="res-gender"></dd></div>
+              <div><dt>Nationality</dt><dd id="res-nationality"></dd></div>
+              <div><dt>Email Address</dt><dd id="res-email"></dd></div>
+              <div><dt>Phone Number</dt><dd id="res-phone"></dd></div>
+            </dl>
           </div>
 
-          <div class="summary-subblock">
-            <span class="subblock-label">Statement of Purpose</span>
-            <p id="res-statement" class="statement-quote"></p>
+          <div class="ledger-section">
+            <h3>02 / Residential Address</h3>
+            <dl class="ledger-list">
+              <div><dt>Street Address</dt><dd id="res-street"></dd></div>
+              <div><dt>City</dt><dd id="res-city"></dd></div>
+              <div><dt>State / Province</dt><dd id="res-state"></dd></div>
+              <div><dt>Postal / PIN Code</dt><dd id="res-postal"></dd></div>
+              <div><dt>Country</dt><dd id="res-country"></dd></div>
+            </dl>
+          </div>
+
+          <div class="ledger-section span-2">
+            <h3>03 / Program &amp; Academic Record</h3>
+            <dl class="ledger-list two-col">
+              <div><dt>Selected Program</dt><dd id="res-program"></dd></div>
+              <div><dt>Preferred Intake</dt><dd id="res-intake"></dd></div>
+              <div><dt>Highest Qualification</dt><dd id="res-qualification"></dd></div>
+              <div><dt>CGPA / Percentage</dt><dd id="res-gpa"></dd></div>
+            </dl>
+
+            <div class="slip-subblock">
+              <span class="mono-label">Technical &amp; Academic Interests</span>
+              <div id="res-interests" class="tag-list"></div>
+            </div>
+
+            <div class="slip-subblock">
+              <span class="mono-label">Statement of Purpose</span>
+              <p id="res-statement" class="statement-quote"></p>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="receipt-actions no-print">
-        <button type="button" id="print-btn" class="btn btn-secondary">Print / Save PDF</button>
-        <button type="button" id="new-app-btn" class="btn btn-primary">Submit Another Application</button>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer no-print">
-    <div class="container">
-      <p>&copy; 2026 P A College Of Engineering. Online Registration Portal.</p>
-    </div>
-  </footer>
+        <div class="receipt-actions no-print">
+          <button type="button" id="print-btn" class="btn btn-secondary">Print / Save PDF</button>
+          <button type="button" id="new-app-btn" class="btn btn-primary">Submit Another Application</button>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <!-- jQuery 3.7.1 -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
