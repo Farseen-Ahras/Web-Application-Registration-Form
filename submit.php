@@ -179,7 +179,7 @@ if ($isAjax) {
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <img src="assets/images/pace-logo.svg" alt="P A College Of Engineering Logo" class="brand-logo" width="48" height="48" />
+        <img src="assets/images/pace-logo.png" alt="P A College Of Engineering Logo" class="brand-logo" width="54" height="54" />
         <div>
           <p class="brand-name">P A College Of Engineering</p>
           <p class="brand-sub">Office of Admissions &amp; Academic Registration</p>
