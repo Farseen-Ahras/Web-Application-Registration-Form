@@ -165,26 +165,26 @@ $(function () {
   // Fill sample data for quick testing
   $("#fill-sample-btn").on("click", function () {
     clearAllErrors();
-    $("#full_name").val("Maya Lin");
-    $("#dob").val("2003-08-19");
-    $("#email").val("maya.lin@example.com");
-    $("#phone").val("+1 (416) 555-0194");
-    $('input[name="gender"][value="Female"]').prop("checked", true);
-    $("#nationality").val("Canadian");
-    $("#street_address").val("215 College Street, Suite 402");
-    $("#city").val("Toronto");
-    $("#state").val("Ontario");
-    $("#postal_code").val("M5T 1R4");
-    $("#country").val("Canada");
-    $("#program").val("B.Sc. Computer Science");
+    $("#full_name").val("Aarav Shetty");
+    $("#dob").val("2005-05-14");
+    $("#email").val("aarav.shetty@example.com");
+    $("#phone").val("+91 98450 12345");
+    $('input[name="gender"][value="Male"]').prop("checked", true);
+    $("#nationality").val("Indian");
+    $("#street_address").val("14 MG Road, Hampankatta");
+    $("#city").val("Mangaluru");
+    $("#state").val("Karnataka");
+    $("#postal_code").val("575001");
+    $("#country").val("India");
+    $("#program").val("B.E. Computer Science & Engineering");
     $("#intake").val("Fall 2026 (September)");
     $("#qualification").val("High School Diploma");
-    $("#gpa").val("3.9 / 4.0");
+    $("#gpa").val("92%");
     $('input[name="interests[]"]').prop("checked", false);
     $('input[name="interests[]"][value="Web & Mobile Development"]').prop("checked", true);
-    $('input[name="interests[]"][value="Cloud & DevOps"]').prop("checked", true);
+    $('input[name="interests[]"][value="Artificial Intelligence & ML"]').prop("checked", true);
     $statement.val(
-      "I am passionate about building accessible, resilient web applications and distributed cloud services, and I look forward to contributing to research projects at Northbridge Institute."
+      "I am passionate about software engineering and artificial intelligence, and I look forward to building real-world projects at P A College Of Engineering."
     );
     $("#declaration").prop("checked", true);
     updateCharCounter();
